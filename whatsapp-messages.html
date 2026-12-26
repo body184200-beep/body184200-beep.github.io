@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رسائل واتساب جاهزة: تأكيد أوردر وشحن ومتابعة | وصلة</title>
+<meta name="description" content="رسائل واتساب جاهزة للبائعين: تأكيد أوردر، إشعار شحن، ومتابعة مع العميل. اكتب بياناتك مرة وخد الرسالة بزرار نسخ.">
+<meta name="theme-color" content="#25D366">
+<meta property="og:title" content="رسائل واتساب جاهزة: تأكيد أوردر وشحن ومتابعة | وصلة">
+<meta property="og:description" content="٣ رسائل جاهزة للعميل بزرار نسخ.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://body184200-beep.github.io/whatsapp-messages.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="style.css">
+<script src="common.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main">روح للمحتوى</a>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="index.html">وصلة | <span>Wasla</span></a>
+    <button class="theme" id="themeToggle" type="button" aria-pressed="false">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.3 6.3 4.8 4.8M19.2 19.2l-1.5-1.5M17.7 6.3l1.5-1.5M4.8 19.2l1.5-1.5"/></svg>
+    </button>
+  </div>
+  <nav class="wrap" aria-label="أدوات الموقع">
+    <a href="index.html">الرئيسية</a>
+    <a href="whatsapp-link.html">لينك واتساب</a>
+    <a href="qr-code.html">QR كود</a>
+    <a href="size-calculator.html">المقاسات</a>
+    <a href="image-compressor.html">ضغط الصور</a>
+    <a href="discount-calculator.html">الخصم</a>
+    <a href="caption-generator.html">الكابشن</a>
+    <a href="profit-calculator.html">حاسبة الربح</a>
+    <a href="invoice-generator.html">الفاتورة</a>
+    <a href="whatsapp-messages.html">رسائل واتساب</a>
+  </nav>
+</header>
+
+<main class="wrap" id="main">
+  <h1>رسائل واتساب جاهزة للبائعين</h1>
+  <p class="sub lead">اختار الرسالة، اكتب بيانات العميل، وخد النص جاهز بزرار نسخ. الرسالة بتتحدث وانت بتكتب.</p>
+
+  <section id="whatsapp-messages" class="card">
+    <h2>١) تأكيد أوردر</h2>
+    <form id="orderForm" novalidate>
+      <div class="row">
+        <div style="flex:1 1 140px">
+          <label for="orderName">اسم العميل</label>
+          <input id="orderName" placeholder="محمد">
+        </div>
+        <div style="flex:1 1 140px">
+          <label for="orderNum">رقم الأوردر</label>
+          <input id="orderNum" inputmode="numeric" placeholder="1024">
+        </div>
+      </div>
+      <label for="orderItem">المنتج</label>
+      <input id="orderItem" placeholder="تيشيرت قطن أبيض مقاس L">
+      <label for="orderPrice">الإجمالي</label>
+      <input id="orderPrice" placeholder="450 جنيه">
+    </form>
+    <p class="sub">الرسالة:</p>
+    <p id="orderPreview" class="preview-msg"></p>
+    <button class="btn" type="button" id="orderCopy">نسخ الرسالة</button>
+    <p id="orderMsg" class="msg" role="alert"></p>
+  </section>
+
+  <section class="card">
+    <h2>٢) إشعار شحن</h2>
+    <form id="shipForm" novalidate>
+      <div class="row">
+        <div style="flex:1 1 140px">
+          <label for="shipName">اسم العميل</label>
+          <input id="shipName" placeholder="محمد">
+        </div>
+        <div style="flex:1 1 140px">
+          <label for="shipNum">رقم الأوردر</label>
+          <input id="shipNum" inputmode="numeric" placeholder="1024">
+        </div>
+      </div>
+      <div class="row">
+        <div style="flex:1 1 140px">
+          <label for="shipCourier">شركة الشحن</label>
+          <input id="shipCourier" placeholder="أرامكس">
+        </div>
+        <div style="flex:1 1 140px">
+          <label for="shipTrack">رقم التتبع</label>
+          <input id="shipTrack" dir="ltr" placeholder="123456789">
+        </div>
+      </div>
+      <label for="shipWhen">متوقع يوصل امتى</label>
+      <input id="shipWhen" placeholder="بكرة أو بعد بكرة">
+    </form>
+    <p class="sub">الرسالة:</p>
+    <p id="shipPreview" class="preview-msg"></p>
+    <button class="btn" type="button" id="shipCopy">نسخ الرسالة</button>
+    <p id="shipMsg" class="msg" role="alert"></p>
+  </section>
+
+  <section class="card">
+    <h2>٣) متابعة بعد التسليم</h2>
+    <form id="followForm" novalidate>
+      <div class="row">
+        <div style="flex:1 1 140px">
+          <label for="followName">اسم العميل</label>
+          <input id="followName" placeholder="محمد">
+        </div>
+        <div style="flex:1 1 140px">
+          <label for="followNum">رقم الأوردر</label>
+          <input id="followNum" inputmode="numeric" placeholder="1024">
+        </div>
+      </div>
+      <label for="followItem">المنتج</label>
+      <input id="followItem" placeholder="تيشيرت قطن أبيض مقاس L">
+    </form>
+    <p class="sub">الرسالة:</p>
+    <p id="followPreview" class="preview-msg"></p>
+    <button class="btn" type="button" id="followCopy">نسخ الرسالة</button>
+    <p id="followMsg" class="msg" role="alert"></p>
+  </section>
+
+  <section class="card">
+    <h2>نصايح ترد بيها أسرع</h2>
+    <p>رد على الأوردر في أول ساعة لو تقدر، وابعت رقم الأوردر في كل رسالة عشان العميل يلاقيه بسهولة. ولو الشحن اتأخر، قول السبب والميعاد الجديد من غير ما تستنى العميل يسأل.</p>
+  </section>
+
+  <div class="ad">مساحة إعلانية</div>
+
+  <section class="card">
+    <h2>أدوات تانية</h2>
+    <div class="related">
+      <a href="whatsapp-link.html">لينك واتساب</a>
+      <a href="invoice-generator.html">مولد فاتورة</a>
+      <a href="caption-generator.html">مولد كابشن</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <nav class="foot-nav" aria-label="روابط الموقع">
+    <a href="about.html">من نحن</a>
+    <a href="privacy.html">سياسة الخصوصية</a>
+    <a href="contact.html">اتصل بنا</a>
+  </nav>
+  <p>© <span id="year"></span> وصلة | Wasla</p>
+</footer>
+
+<script src="js/whatsapp-messages.js"></script>
+</body>
+</html>

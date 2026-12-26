@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة ربح البيع أونلاين: تكلفة وسعر بيع وشحن وعمولة | وصلة</title>
+<meta name="description" content="حاسبة ربح مجانية للبائعين: اكتب تكلفة المنتج وسعر البيع والشحن والعمولة، واعرف صافي ربحك ونسبته من سعر البيع في ثانية.">
+<meta name="theme-color" content="#25D366">
+<meta property="og:title" content="حاسبة ربح البيع أونلاين | وصلة">
+<meta property="og:description" content="اعرف صافي ربحك بعد التكلفة والشحن والعمولة.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://body184200-beep.github.io/profit-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="style.css">
+<script src="common.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main">روح للمحتوى</a>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="index.html">وصلة | <span>Wasla</span></a>
+    <button class="theme" id="themeToggle" type="button" aria-pressed="false">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.3 6.3 4.8 4.8M19.2 19.2l-1.5-1.5M17.7 6.3l1.5-1.5M4.8 19.2l1.5-1.5"/></svg>
+    </button>
+  </div>
+  <nav class="wrap" aria-label="أدوات الموقع">
+    <a href="index.html">الرئيسية</a>
+    <a href="whatsapp-link.html">لينك واتساب</a>
+    <a href="qr-code.html">QR كود</a>
+    <a href="size-calculator.html">المقاسات</a>
+    <a href="image-compressor.html">ضغط الصور</a>
+    <a href="discount-calculator.html">الخصم</a>
+    <a href="caption-generator.html">الكابشن</a>
+    <a href="profit-calculator.html">حاسبة الربح</a>
+    <a href="invoice-generator.html">الفاتورة</a>
+    <a href="whatsapp-messages.html">رسائل واتساب</a>
+  </nav>
+</header>
+
+<main class="wrap" id="main">
+  <h1>حاسبة ربح البيع أونلاين</h1>
+  <p class="sub lead">اكتب تكلفة المنتج وسعر البيع والشحن والعمولة، وهتعرف صافي ربحك ونسبته قبل ما تبيع.</p>
+
+  <section id="profit-calculator" class="card">
+    <form id="profitForm" novalidate>
+      <label for="sellPrice">سعر البيع للعميل</label>
+      <input id="sellPrice" inputmode="decimal" placeholder="500">
+      <label for="buyCost">تكلفة المنتج (اللي دفعته)</label>
+      <input id="buyCost" inputmode="decimal" placeholder="250">
+      <label for="shipCost">الشحن اللي بتدفعه انت</label>
+      <input id="shipCost" inputmode="decimal" placeholder="50">
+      <div class="row">
+        <div style="flex:1 1 140px">
+          <label for="feePct">عمولة المنصة %</label>
+          <input id="feePct" inputmode="decimal" placeholder="5">
+        </div>
+        <div style="flex:1 1 140px">
+          <label for="feeFixed">عمولة ثابتة (اختياري)</label>
+          <input id="feeFixed" inputmode="decimal" placeholder="0">
+        </div>
+      </div>
+      <p class="sub">لو مفيش عمولة، سيب الخانتين فاضيين. العمولة الثابتة زي رسوم الدفع عند الاستلام.</p>
+      <button class="btn" type="submit">احسب الربح</button>
+    </form>
+    <p id="profitMsg" class="msg" role="alert"></p>
+    <div id="profitResult" class="result hidden">
+      <p>العمولة: <b id="feeValue"></b></p>
+      <p>إجمالي التكلفة عليك: <b id="totalCost"></b></p>
+      <p class="big" id="netProfit"></p>
+      <p id="profitPct"></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>إزاي تحسب ربحك صح؟</h2>
+    <p>الربح الحقيقي مش الفرق بين سعر البيع والتكلفة بس. لازم تحسب الشحن اللي بتدفعه، وعمولة المنصة أو المحفظة، وأي مصاريف دفع عند الاستلام.</p>
+    <p>الحاسبة بتطرح كل ده من سعر البيع، وبتقولك نسبة الربح من سعر البيع، لأنها النسبة اللي بتفرق في قرارات التسعير.</p>
+  </section>
+
+  <section class="card">
+    <h2>أسئلة شائعة عن حاسبة الربح</h2>
+    <details><summary>النسبة دي من سعر البيع ولا من التكلفة؟</summary><p>من سعر البيع. يعني لو ربحك ١٧٥ على بيعة بـ٥٠٠، النسبة ٣٥٪.</p></details>
+    <details><summary>لو النتيجة بالسالب؟</summary><p>يعني بتخسر في البيعة دي. الأداة بتوضحها بلون أحمر عشان تعدّل السعر أو تقلل المصاريف.</p></details>
+    <details><summary>أقدر أحسب ربح أكتر من منتج؟</summary><p>احسب كل منتج لوحده، أو اجمع التكلفة وسعر البيع للكمية كلها وحطها في الخانات.</p></details>
+  </section>
+
+  <div class="ad">مساحة إعلانية</div>
+
+  <section class="card">
+    <h2>أدوات تانية</h2>
+    <div class="related">
+      <a href="discount-calculator.html">حاسبة الخصم</a>
+      <a href="invoice-generator.html">مولد فاتورة</a>
+      <a href="whatsapp-messages.html">رسائل واتساب جاهزة</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <nav class="foot-nav" aria-label="روابط الموقع">
+    <a href="about.html">من نحن</a>
+    <a href="privacy.html">سياسة الخصوصية</a>
+    <a href="contact.html">اتصل بنا</a>
+  </nav>
+  <p>© <span id="year"></span> وصلة | Wasla</p>
+</footer>
+
+<script src="js/profit-calculator.js"></script>
+</body>
+</html>

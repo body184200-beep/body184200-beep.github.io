@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عمل لينك واتساب برسالة جاهزة مجاناً | وصلة</title>
+<meta name="description" content="اعمل لينك واتساب برسالة جاهزة و QR كود مجاناً. اختار الدولة، اكتب الرقم والرسالة، وخد اللينك جاهز للعميل من غير تسجيل.">
+<meta name="theme-color" content="#25D366">
+<meta property="og:title" content="عمل لينك واتساب برسالة جاهزة مجاناً | وصلة">
+<meta property="og:description" content="لينك واتساب جاهز برسالة و QR كود، من غير تسجيل.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://body184200-beep.github.io/whatsapp-link.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="style.css">
+<script src="common.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main">روح للمحتوى</a>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="index.html">وصلة | <span>Wasla</span></a>
+    <button class="theme" id="themeToggle" type="button" aria-pressed="false">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.3 6.3 4.8 4.8M19.2 19.2l-1.5-1.5M17.7 6.3l1.5-1.5M4.8 19.2l1.5-1.5"/></svg>
+    </button>
+  </div>
+  <nav class="wrap" aria-label="أدوات الموقع">
+    <a href="index.html">الرئيسية</a>
+    <a href="whatsapp-link.html">لينك واتساب</a>
+    <a href="qr-code.html">QR كود</a>
+    <a href="size-calculator.html">المقاسات</a>
+    <a href="image-compressor.html">ضغط الصور</a>
+    <a href="discount-calculator.html">الخصم</a>
+    <a href="caption-generator.html">الكابشن</a>
+    <a href="profit-calculator.html">حاسبة الربح</a>
+    <a href="invoice-generator.html">الفاتورة</a>
+    <a href="whatsapp-messages.html">رسائل واتساب</a>
+  </nav>
+</header>
+
+<main class="wrap" id="main">
+  <h1>عمل لينك واتساب برسالة جاهزة مجاناً</h1>
+  <p class="sub lead">اكتب رقمك والرسالة اللي عايزها، وخد لينك يفتح الشات على طول ومعاه QR كود للمحل أو الكارت.</p>
+
+  <section id="whatsapp-link" class="card">
+    <form id="waForm" novalidate>
+      <label for="waCountry">الدولة</label>
+      <select id="waCountry">
+        <option value="20">مصر +20</option>
+        <option value="966">السعودية +966</option>
+        <option value="971">الإمارات +971</option>
+        <option value="965">الكويت +965</option>
+        <option value="962">الأردن +962</option>
+      </select>
+      <label for="waPhone">رقم الواتساب</label>
+      <input id="waPhone" type="tel" inputmode="tel" dir="ltr" placeholder="01012345678">
+      <label for="waText">الرسالة (اختياري)</label>
+      <textarea id="waText" rows="3" placeholder="أهلاً، عايز أسأل عن المنتج"></textarea>
+      <button class="btn" type="submit">إنشاء اللينك</button>
+    </form>
+    <p id="waMsg" class="msg" role="alert"></p>
+    <div id="waResult" class="result hidden">
+      <p id="waLink" class="link"></p>
+      <div class="row">
+        <button class="btn" type="button" id="waCopy">نسخ اللينك</button>
+        <a class="btn dark" id="waOpen" target="_blank" rel="noopener">فتح اللينك</a>
+      </div>
+      <canvas id="waCanvas" class="qr" aria-label="QR كود اللينك"></canvas>
+      <button class="btn" type="button" id="waDownload">تحميل QR بصيغة PNG</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>إزاي تستخدم اللينك؟</h2>
+    <p>حط اللينك في البايو بتاع انستجرام، أو في وصف الفيديو، أو ابعته للعميل في أول رسالة. لو حابب، حمّل الـ QR واطبعه على كارت أو تحطه على الفاترينة.</p>
+  </section>
+
+  <section class="card">
+    <h2>أسئلة شائعة عن لينك الواتساب</h2>
+    <details><summary>إزاي أعمل لينك واتساب من غير ما أسجل الرقم؟</summary><p>اختار الدولة، اكتب الرقم، ودوس إنشاء اللينك. أي حد يفتحه هيدخل على الشات على طول.</p></details>
+    <details><summary>هل لينك الواتساب بينتهي؟</summary><p>اللينك مالوش تاريخ انتهاء من ناحيتنا، وبيفضل شغال طول ما الرقم عليه واتساب.</p></details>
+    <details><summary>أقدر أحط رسالة جاهزة في اللينك؟</summary><p>أيوه، اكتبها في خانة الرسالة، والعميل هيلاقيها مكتوبة وهو اللي يدوس إرسال.</p></details>
+    <details><summary>ليه الـ QR مش بيتقري؟</summary><p>استخدم لون غامق، وسيب الهامش الأبيض حواليه، ومتطبعوش صغير أوي، وقلل طول النص، وجربه قبل الطباعة.</p></details>
+  </section>
+
+  <div class="ad">مساحة إعلانية</div>
+
+  <section class="card">
+    <h2>أدوات تانية</h2>
+    <div class="related">
+      <a href="qr-code.html">QR كود لأي نص</a>
+      <a href="whatsapp-messages.html">رسائل واتساب جاهزة</a>
+      <a href="caption-generator.html">مولد كابشن</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <nav class="foot-nav" aria-label="روابط الموقع">
+    <a href="about.html">من نحن</a>
+    <a href="privacy.html">سياسة الخصوصية</a>
+    <a href="contact.html">اتصل بنا</a>
+  </nav>
+  <p>© <span id="year"></span> وصلة | Wasla</p>
+</footer>
+
+<script src="js/whatsapp-link.js"></script>
+</body>
+</html>

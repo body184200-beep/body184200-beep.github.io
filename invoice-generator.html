@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولد فاتورة بسيطة تحمّلها صورة PNG | وصلة</title>
+<meta name="description" content="اعمل فاتورة بسيطة لمحلك في دقيقة: منتجات وكميات وأسعار، والمجموع بيتحسب لوحده، وبعدها تحمّل الفاتورة صورة PNG جاهزة للإرسال.">
+<meta name="theme-color" content="#25D366">
+<meta property="og:title" content="مولد فاتورة بسيطة تحمّلها صورة PNG | وصلة">
+<meta property="og:description" content="فاتورة بسيطة لمنتجاتك تتحمل صورة PNG.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://body184200-beep.github.io/invoice-generator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="style.css">
+<script src="common.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main">روح للمحتوى</a>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="index.html">وصلة | <span>Wasla</span></a>
+    <button class="theme" id="themeToggle" type="button" aria-pressed="false">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.3 6.3 4.8 4.8M19.2 19.2l-1.5-1.5M17.7 6.3l1.5-1.5M4.8 19.2l1.5-1.5"/></svg>
+    </button>
+  </div>
+  <nav class="wrap" aria-label="أدوات الموقع">
+    <a href="index.html">الرئيسية</a>
+    <a href="whatsapp-link.html">لينك واتساب</a>
+    <a href="qr-code.html">QR كود</a>
+    <a href="size-calculator.html">المقاسات</a>
+    <a href="image-compressor.html">ضغط الصور</a>
+    <a href="discount-calculator.html">الخصم</a>
+    <a href="caption-generator.html">الكابشن</a>
+    <a href="profit-calculator.html">حاسبة الربح</a>
+    <a href="invoice-generator.html">الفاتورة</a>
+    <a href="whatsapp-messages.html">رسائل واتساب</a>
+  </nav>
+</header>
+
+<main class="wrap" id="main">
+  <h1>مولد فاتورة بسيطة</h1>
+  <p class="sub lead">اكتب بيانات متجرك والمنتجات، والمجموع بيتحسب لوحده، وبعدين حمّل الفاتورة صورة PNG تبعتها للعميل.</p>
+
+  <section id="invoice-generator" class="card">
+    <form id="invForm" novalidate>
+      <label for="invStore">اسم المتجر أو اسمك</label>
+      <input id="invStore" placeholder="متجر نور">
+      <label for="invCustomer">اسم العميل (اختياري)</label>
+      <input id="invCustomer" placeholder="أحمد">
+      <div class="row">
+        <div style="flex:1 1 140px">
+          <label for="invNumber">رقم الفاتورة</label>
+          <input id="invNumber" inputmode="numeric">
+        </div>
+        <div style="flex:1 1 160px">
+          <label for="invDate">التاريخ</label>
+          <input id="invDate" type="date">
+        </div>
+      </div>
+
+      <h3>المنتجات</h3>
+      <div class="inv-head"><span>اسم المنتج</span><span>الكمية</span><span>السعر</span><span></span></div>
+      <div id="invItems"></div>
+      <button class="btn line" type="button" id="invAdd">+ ضيف منتج</button>
+
+      <label for="invShip">الشحن (سيبه فاضي لو مجاني)</label>
+      <input id="invShip" inputmode="decimal" placeholder="0">
+
+      <div class="inv-sum"><span>المجموع</span><span id="invTotal">0</span></div>
+    </form>
+    <p id="invMsg" class="msg" role="alert"></p>
+    <button class="btn" type="button" id="invDownload">تحميل الفاتورة PNG</button>
+    <p class="sub">الصورة بتتولد جوه متصفحك، وبتنفع تبعتها على واتساب أو تطبعها.</p>
+  </section>
+
+  <section class="card">
+    <h2>أسئلة شائعة عن الفاتورة</h2>
+    <details><summary>الفاتورة دي رسمية؟</summary><p>لأ، دي فاتورة بسيطة للمحل أو البيع على السوشيال. مش فاتورة ضريبية معتمدة.</p></details>
+    <details><summary>البيانات بتتخزن فين؟</summary><p>مفيش تخزين. البيانات بتتحسب جوه المتصفح، وأول ما تقفل الصفحة بتروح.</p></details>
+    <details><summary>أقدر أعدل الفاتورة بعد التحميل؟</summary><p>الصورة نفسها مش قابلة للتعديل، فعدّل في الصفحة الأول وبعدين حمّل تاني.</p></details>
+  </section>
+
+  <div class="ad">مساحة إعلانية</div>
+
+  <section class="card">
+    <h2>أدوات تانية</h2>
+    <div class="related">
+      <a href="profit-calculator.html">حاسبة الربح</a>
+      <a href="discount-calculator.html">حاسبة الخصم</a>
+      <a href="whatsapp-messages.html">رسائل واتساب جاهزة</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <nav class="foot-nav" aria-label="روابط الموقع">
+    <a href="about.html">من نحن</a>
+    <a href="privacy.html">سياسة الخصوصية</a>
+    <a href="contact.html">اتصل بنا</a>
+  </nav>
+  <p>© <span id="year"></span> وصلة | Wasla</p>
+</footer>
+
+<script src="js/invoice-generator.js"></script>
+</body>
+</html>

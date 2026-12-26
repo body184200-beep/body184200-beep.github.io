@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة الخصم والسعر النهائي بالشحن | وصلة</title>
+<meta name="description" content="حاسبة خصم مجانية: اكتب السعر الأصلي ونسبة الخصم وسعر الشحن، واعرف قيمة الخصم والسعر النهائي اللي هتدفعه في ثانية.">
+<meta name="theme-color" content="#25D366">
+<meta property="og:title" content="حاسبة الخصم والسعر النهائي بالشحن | وصلة">
+<meta property="og:description" content="اعرف السعر بعد الخصم وبعد الشحن في ثانية.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://body184200-beep.github.io/discount-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="style.css">
+<script src="common.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main">روح للمحتوى</a>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="index.html">وصلة | <span>Wasla</span></a>
+    <button class="theme" id="themeToggle" type="button" aria-pressed="false">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.3 6.3 4.8 4.8M19.2 19.2l-1.5-1.5M17.7 6.3l1.5-1.5M4.8 19.2l1.5-1.5"/></svg>
+    </button>
+  </div>
+  <nav class="wrap" aria-label="أدوات الموقع">
+    <a href="index.html">الرئيسية</a>
+    <a href="whatsapp-link.html">لينك واتساب</a>
+    <a href="qr-code.html">QR كود</a>
+    <a href="size-calculator.html">المقاسات</a>
+    <a href="image-compressor.html">ضغط الصور</a>
+    <a href="discount-calculator.html">الخصم</a>
+    <a href="caption-generator.html">الكابشن</a>
+    <a href="profit-calculator.html">حاسبة الربح</a>
+    <a href="invoice-generator.html">الفاتورة</a>
+    <a href="whatsapp-messages.html">رسائل واتساب</a>
+  </nav>
+</header>
+
+<main class="wrap" id="main">
+  <h1>حاسبة الخصم والسعر النهائي بالشحن</h1>
+  <p class="sub lead">اكتب السعر ونسبة الخصم، ولو في شحن اكتبه، وهتشوف السعر النهائي اللي هيتدفع.</p>
+
+  <section id="discount-calculator" class="card">
+    <form id="discForm" novalidate>
+      <label for="price">السعر الأصلي</label>
+      <input id="price" inputmode="decimal" placeholder="500">
+      <label for="percent">نسبة الخصم %</label>
+      <input id="percent" inputmode="decimal" placeholder="20">
+      <label for="shipping">سعر الشحن (سيبه فاضي لو مجاني)</label>
+      <input id="shipping" inputmode="decimal" placeholder="50">
+      <button class="btn" type="submit">احسب</button>
+    </form>
+    <p id="discMsg" class="msg" role="alert"></p>
+    <div id="discResult" class="result hidden">
+      <p>قيمة الخصم: <b id="saved"></b></p>
+      <p>السعر بعد الخصم: <b id="after"></b></p>
+      <p>السعر النهائي بالشحن: <b id="total"></b></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>أسئلة شائعة عن الخصم</h2>
+    <details><summary>الخصم بيتحسب قبل الشحن ولا بعده؟</summary><p>قبل. الخصم على سعر المنتج، وبعد كده بيتضاف الشحن على الناتج.</p></details>
+    <details><summary>أقدر أحسب خصم أكتر من منتج؟</summary><p>أيوه، اجمع سعر المنتجات وحطها في خانة السعر الأصلي، ونفس نسبة الخصم هتتطبق.</p></details>
+  </section>
+
+  <div class="ad">مساحة إعلانية</div>
+
+  <section class="card">
+    <h2>أدوات تانية</h2>
+    <div class="related">
+      <a href="profit-calculator.html">حاسبة الربح</a>
+      <a href="invoice-generator.html">مولد فاتورة</a>
+      <a href="caption-generator.html">مولد كابشن</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <nav class="foot-nav" aria-label="روابط الموقع">
+    <a href="about.html">من نحن</a>
+    <a href="privacy.html">سياسة الخصوصية</a>
+    <a href="contact.html">اتصل بنا</a>
+  </nav>
+  <p>© <span id="year"></span> وصلة | Wasla</p>
+</footer>
+
+<script src="js/discount-calculator.js"></script>
+</body>
+</html>
