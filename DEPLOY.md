@@ -28,13 +28,15 @@ hosted and the exact steps to publish a change.
    # Cloudflare Pages 308-redirects *.html to the extension-less URL, so canonicals
    # and the sitemap must name the final URL (/about, not /about.html).
    sed -i -E "s#$HOST/([a-z0-9-]+)\.html#$HOST/\1#g" *.html sitemap.xml
-   zip -r -X ../wasla-deploy.zip . -x '.git/*'
+   zip -r -X ../wasla-deploy.zip . -x '.git/*' -x '*.md'
    ```
 
-   Leave `README.md` and `BRIEF.md` alone; they describe GitHub Pages and stay that way.
+   The `*.md` exclusion matters: `README.md`, `BRIEF.md` and this file are repo notes, not site
+   content, and everything in the zip is publicly reachable on the deployed host. Keep the files in
+   the repo, never in the deploy.
 
 3. **Upload it**: Cloudflare dashboard → Workers & Pages → `waslatools` → **Create deployment**
-   → drag in `wasla-deploy.zip` (or click *file* and pick it) → wait for `52/52 files uploaded`
+   → drag in `wasla-deploy.zip` (or click *file* and pick it) → wait for *all files uploaded*
    → **Save and deploy**. A new hash preview URL appears; `waslatools.pages.dev` switches to it.
 
 ## Host behaviour worth knowing
