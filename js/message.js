@@ -147,7 +147,10 @@
       var biz = bizIn.value.replace(/\s+/g, " ").trim().slice(0, 40);
 
       try {
-        var link = new URL("message.html", location.href);
+        // Cloudflare Pages (waslatools.pages.dev) serves /message and redirects /message.html;
+        // GitHub Pages needs the real file name. Each host gets its own clean form.
+        var messagePage = /\.pages\.dev$/i.test(location.hostname) ? "message" : "message.html";
+        var link = new URL(messagePage, location.href);
         link.searchParams.set("to", phone);
         if (biz) link.searchParams.set("n", b64e(biz));
         link.searchParams.set("m", b64e(body));
