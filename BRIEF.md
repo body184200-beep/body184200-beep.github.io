@@ -43,6 +43,7 @@ caption-generator.html     tool: 3 ready Instagram/WhatsApp captions with copy b
 profit-calculator.html     tool: net profit after cost, shipping and commission
 invoice-generator.html     tool: simple invoice, Arabic date, PNG download
 whatsapp-messages.html     tool: 3 ready seller messages (order confirmation, shipping, follow-up)
+message.html              customer-facing page: the seller's message from the link + a WhatsApp reply button (noindex, not in nav or sitemap)
 about.html                 content: من نحن
 privacy.html               content: سياسة الخصوصية
 contact.html               content: اتصل بنا
@@ -50,6 +51,7 @@ contact.html               content: اتصل بنا
 style.css                  the only stylesheet: tokens, layout, components, both themes, print, reduced motion
 common.js                  shared helpers + theme handling (frozen behaviour)
 js/<page>.js               one file per tool with that tool's logic (frozen behaviour)
+js/message.js             message page reader + the message-link builder on whatsapp-link.html (new file, no existing logic touched)
 js/ui.js                   presentation layer added on top: live previews, states, tabs, sticky bar
 fonts/cairo-arabic.woff2   Arabic subset of Cairo
 fonts/cairo-latin.woff2    Latin subset of Cairo
@@ -76,6 +78,7 @@ Every page loads, in this order: `common.js`, then its own `js/<page>.js`, then 
 | `profit-calculator.html` | Net profit, profit %, commission and total cost; red loss state | `profitForm`, `sellPrice`, `buyCost`, `shipCost`, `feePct`, `feeFixed`, `netProfit`, `profitPct`, `feeValue`, `totalCost`, `profitResult` |
 | `invoice-generator.html` | Invoice with item rows, Arabic date line, total, PNG download, mobile sticky total bar | `invStore`, `invCustomer`, `invDate`, `invDateAr`, `invNumber`, `invItems`, `invAdd`, `invShip`, `invTotal`, `invDownload`, `invSticky`, `invStickyTotal`, `invStickyDownload` |
 | `whatsapp-messages.html` | Three seller messages behind three tabs, sharing customer name + order number | `sharedName`, `sharedNum`, `.tab`, `.panel`, `orderPreview`, `shipPreview`, `followPreview` |
+| `message.html` | What the customer opens from a seller's message link: the message, the shop name, a reply button. Reads `?to=`, `?n=`, `?m=` (base64url). Not in the nav, not in the sitemap, `noindex` | `viewCard`, `viewName`, `viewAvatar`, `viewText`, `viewReply`, `viewReplyNote`, `viewCopy`, `viewShare`, `viewEmpty` |
 | `about.html` | Who is behind the site, why it exists | — |
 | `privacy.html` | What is stored (only the theme), the CDN disclosure | — |
 | `contact.html` | How to reach the owner, what to include in a bug report | — |
@@ -141,3 +144,10 @@ Known-good numbers to compare against: discount 500 with 20% and 50 shipping →
 - Later the same day: new home page (scoped under `body.home`), single-row header from 1100px, green tool-page header, live invoice preview (ui.js section 14 reuses `drawInvoice`).
 - qrcodejs tag moved to end of body (no longer blocks first paint). ui.js section 15: "all tools" bottom sheet below 1100px.
 - Added `price-calculator.html` + `js/price-calculator.js` (nav, home, sitemap, README, about updated). Share images live in `og/<page>.jpg`; absolute URLs use the github.io address, update them with the domain.
+
+## 11. Changes on 27/12/2026 (later)
+
+- New `message.html` + `js/message.js`: the seller shares a link that carries their message in the URL (`?to=<phone>&n=<shop>&m=<message>`, `n`/`m` base64url UTF-8). The page shows the message as a WhatsApp-style incoming bubble with the shop name, and a reply button that opens `wa.me/<phone>`. The message is decoded client-side with a fatal UTF-8 decode, so a cut-off link shows a clear "اللينك ده مش كامل" state instead of broken text. No backend, nothing stored.
+- `whatsapp-link.html`: new card «رسالة توصل للعميل الأول» (`msgForm`, `msgBiz`, `msgCountry`, `msgPhone`, `msgBody`, `msgLink`, `msgCopyLink`, `msgOpen`, `msgShare`) plus one FAQ entry. The plain `wa.me` link and its QR are unchanged.
+- `message.html` is deliberately **not** in the nav, the sitemap or the home page: it is a personal page, `noindex, nofollow`, and its header is logo + theme toggle only (no tool nav) because the customer should see the message, not the site menu. Long messages make long URLs, so there is no QR for the message page; the QR stays on the plain `wa.me` link.
+- `style.css`: new `.msg-*` block at the end for the message page.

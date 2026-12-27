@@ -995,3 +995,30 @@ dialog.menu::backdrop{background:rgba(4,20,12,.6)}
 .menu-grid a{display:flex;align-items:center;min-height:56px;padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:var(--r-md);text-decoration:none;color:var(--ink);font-weight:700}
 .menu-grid a[aria-current]{background:#073B26;border-color:#073B26;color:#fff}
 @media(min-width:1100px){.menu-btn{display:none}}
+
+/* ============================================================
+   صفحة الرسالة: اللي العميل بيفتحها من لينك صاحب الشغل
+   ============================================================ */
+.msg-main{max-width:620px;margin-inline:auto}
+.msg-card{margin-top:var(--s4)}
+.msg-who{display:flex;align-items:center;gap:var(--s3);padding-bottom:var(--s3);border-bottom:1px solid var(--line);margin-bottom:var(--s4)}
+.msg-who-text{min-width:0}
+.msg-avatar{flex:0 0 auto;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--brand-100);color:var(--brand-700);font-weight:900;font-size:1.3rem;line-height:1}
+html[data-theme="dark"] .msg-avatar{background:#16291D;color:#8FF0B4}
+.msg-name{margin:0;font-weight:800;font-size:1.05rem;color:var(--ink);overflow-wrap:anywhere}
+.msg-sub{margin:2px 0 0;font-size:.82rem;color:var(--muted);line-height:1.5}
+.msg-screen{padding:var(--s4) var(--s3);background:#E7F0E9;border-radius:var(--r-lg)}
+html[data-theme="dark"] .msg-screen{background:#0E1712}
+.msg-bubble{
+  margin:0;max-width:94%;padding:var(--s3) var(--s4);
+  background:#fff;color:#0F1A14;border-radius:16px;border-start-start-radius:3px;
+  box-shadow:var(--shadow-1);font-size:1.02rem;line-height:1.9;
+  white-space:pre-wrap;overflow-wrap:anywhere;
+}
+html[data-theme="dark"] .msg-bubble{background:#144D37;color:#F1FAF5}
+.msg-actions{margin-top:var(--s4);display:grid;gap:var(--s2)}
+.msg-actions .btn{min-height:52px}
+.msg-actions .btn svg{width:20px;height:20px;flex:0 0 auto}
+.msg-actions .field-hint{margin-top:0}
+.msg-page footer .footer-copy a{color:inherit;text-decoration:underline}
+@media(max-width:560px){.msg-bubble{max-width:100%}}

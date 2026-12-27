@@ -10,7 +10,7 @@ HTML و CSS و JavaScript بس، من غير أي build step ومن غير أي 
 ```
 wasla/
 ├── index.html              الصفحة الرئيسية (كل الأدوات + الأسئلة الشائعة)
-├── whatsapp-link.html      لينك واتساب + QR
+├── whatsapp-link.html      لينك واتساب + QR + باني «صفحة رسالة»
 ├── qr-code.html            مولد QR كود
 ├── size-calculator.html    حاسبة المقاسات
 ├── image-compressor.html   ضغط الصور
@@ -19,6 +19,7 @@ wasla/
 ├── profit-calculator.html  حاسبة الربح        (جديد)
 ├── invoice-generator.html  مولد الفاتورة PNG  (جديد)
 ├── whatsapp-messages.html  رسائل واتساب جاهزة (جديد)
+├── message.html            صفحة الرسالة اللي العميل بيفتحها من لينك صاحب الشغل (مش في القائمة ولا الـ sitemap)
 ├── about.html              من نحن
 ├── privacy.html            سياسة الخصوصية
 ├── contact.html            اتصل بنا

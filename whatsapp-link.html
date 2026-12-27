@@ -107,6 +107,51 @@
           </div>
         </section>
 
+
+      <section class="card" id="message-builder">
+        <h2>رسالة توصل للعميل الأول</h2>
+        <p>اللينك اللي فوق بيفتح الشات، والرسالة بتتكتب في خانة العميل وهو اللي يبعتها. لو عايز العميل يقرا رسالة منك انت الأول، اعمل «صفحة رسالة»: بتفتح عنده باسم محلك وفيها رسالتك كاملة، وتحتها زرار يرد بواتساب على طول.</p>
+        <form id="msgForm" novalidate onsubmit="return false">
+          <div class="fld">
+            <label for="msgBiz">اسم المحل (اختياري)</label>
+            <input id="msgBiz" type="text" maxlength="40" placeholder="محل نور">
+          </div>
+          <div class="fld">
+            <label for="msgCountry">الدولة</label>
+            <select id="msgCountry">
+              <option value="20">مصر +20</option>
+              <option value="966">السعودية +966</option>
+              <option value="971">الإمارات +971</option>
+              <option value="965">الكويت +965</option>
+              <option value="962">الأردن +962</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label for="msgPhone">رقم واتسابك</label>
+            <input id="msgPhone" type="tel" inputmode="tel" dir="ltr" placeholder="01012345678" aria-describedby="msgPhoneHint">
+            <p class="field-hint" id="msgPhoneHint" aria-live="polite"></p>
+          </div>
+          <div class="fld">
+            <label for="msgBody">الرسالة اللي العميل هيشوفها</label>
+            <textarea id="msgBody" rows="4" maxlength="1000" placeholder="أهلاً يا فندم 👋 عرض الأسبوع: خصم 20% على كل الأوردرات لحد يوم الخميس. ابعتلي المقاس اللي عايزه وأنا أجهزهولك."></textarea>
+            <p class="field-hint" id="msgCount"></p>
+          </div>
+          <button class="btn block" type="submit">اعمل لينك الرسالة</button>
+        </form>
+        <p id="msgMsg" class="msg" role="alert"></p>
+        <div id="msgResult" class="result result-card hidden">
+          <h3 class="result-title">لينك الرسالة جاهز</h3>
+          <p id="msgLink" class="link"></p>
+          <div class="row">
+            <button class="btn" type="button" id="msgCopyLink">نسخ اللينك</button>
+            <a class="btn dark" id="msgOpen" target="_blank" rel="noopener">معاينة الصفحة</a>
+            <button class="btn line hidden" type="button" id="msgShare">مشاركة</button>
+          </div>
+          <p class="field-hint">اللينك جواه الرسالة كلها، عشان كده طويل شوية ومش هينفع QR. ابعته في واتساب أو حطه في البايو.</p>
+          <p class="field-hint hidden" id="msgLongNote">الرسالة طويلة واللينك بقى طويل أوي، وبعض البرامج ممكن تقطعه. جرّب تقصّر الرسالة شوية.</p>
+        </div>
+      </section>
+
       <section class="card">
           <h2>إزاي تستخدم اللينك؟</h2>
           <p>حط اللينك في البايو بتاع انستجرام، أو في وصف الفيديو، أو ابعته للعميل في أول رسالة. لو حابب، حمّل الـ QR واطبعه على كارت أو تحطه على الفاترينة.</p>
@@ -117,6 +162,7 @@
           <details><summary>إزاي أعمل لينك واتساب من غير ما أسجل الرقم؟</summary><p>اختار الدولة، اكتب الرقم، ودوس إنشاء اللينك. أي حد يفتحه هيدخل على الشات على طول.</p></details>
           <details><summary>هل لينك الواتساب بينتهي؟</summary><p>اللينك مالوش تاريخ انتهاء من ناحيتنا، وبيفضل شغال طول ما الرقم عليه واتساب.</p></details>
           <details><summary>أقدر أحط رسالة جاهزة في اللينك؟</summary><p>أيوه، اكتبها في خانة الرسالة، والعميل هيلاقيها مكتوبة وهو اللي يدوس إرسال.</p></details>
+          <details><summary>إزاي العميل يستقبل رسالة مني بدل ما هو يكتب؟</summary><p>اللينك العادي بيفتح الشات والرسالة بتتكتب في خانة العميل. لو عايز العميل يقرا رسالتك انت الأول، استخدم «صفحة رسالة» من الكارت اللي فوق: بتفتح عنده باسم محلك وفيها رسالتك كاملة، وتحتها زرار يرد بواتساب.</p></details>
           <details><summary>ليه الـ QR مش بيتقري؟</summary><p>استخدم لون غامق، وسيب الهامش الأبيض حواليه، ومتطبعوش صغير أوي، وقلل طول النص، وجربه قبل الطباعة.</p></details>
         </section>
     </div>
@@ -153,6 +199,7 @@
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="js/whatsapp-link.js"></script>
+<script src="js/message.js"></script>
 <script src="js/ui.js"></script>
 <script>
 (function(){
