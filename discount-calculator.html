@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حاسبة الخصم والسعر النهائي بالشحن | وصلة</title>
 <meta name="description" content="حاسبة خصم مجانية: اكتب السعر الأصلي ونسبة الخصم وسعر الشحن، واعرف قيمة الخصم والسعر النهائي اللي هتدفعه في ثانية.">
-<meta name="theme-color" content="#25D366">
+<meta name="theme-color" content="#0B6B3A">
+<meta name="color-scheme" content="light dark">
 <meta property="og:title" content="حاسبة الخصم والسعر النهائي بالشحن | وصلة">
 <meta property="og:description" content="اعرف السعر بعد الخصم وبعد الشحن في ثانية.">
 <meta property="og:type" content="website">
@@ -13,6 +14,7 @@
 <link rel="canonical" href="https://body184200-beep.github.io/discount-calculator.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
+<script>if(location.protocol!=="file:")document.write('<link rel="preload" href="fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>')</script>
 <link rel="stylesheet" href="style.css">
 <script src="common.js"></script>
 </head>
@@ -22,13 +24,16 @@
 
 <header>
   <div class="wrap header-in">
-    <a class="logo" href="index.html">وصلة | <span>Wasla</span></a>
+    <a class="logo" href="index.html" aria-label="وصلة | الصفحة الرئيسية">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.4 13.6a3.7 3.7 0 0 0 5.2 0l2.5-2.5a3.7 3.7 0 0 0-5.2-5.2l-1.4 1.4"/><path d="M13.6 10.4a3.7 3.7 0 0 0-5.2 0l-2.5 2.5a3.7 3.7 0 0 0 5.2 5.2l1.4-1.4"/></svg></span>
+      <span class="logo-text"><span>وصلة</span><span class="logo-latin">Wasla</span></span>
+    </a>
     <button class="theme" id="themeToggle" type="button" aria-pressed="false">
       <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.3 6.3 4.8 4.8M19.2 19.2l-1.5-1.5M17.7 6.3l1.5-1.5M4.8 19.2l1.5-1.5"/></svg>
     </button>
   </div>
-  <nav class="wrap" aria-label="أدوات الموقع">
+  <nav class="wrap nav-bar" aria-label="أدوات الموقع">
     <a href="index.html">الرئيسية</a>
     <a href="whatsapp-link.html">لينك واتساب</a>
     <a href="qr-code.html">QR كود</a>
@@ -43,54 +48,122 @@
 </header>
 
 <main class="wrap" id="main">
-  <h1>حاسبة الخصم والسعر النهائي بالشحن</h1>
-  <p class="sub lead">اكتب السعر ونسبة الخصم، ولو في شحن اكتبه، وهتشوف السعر النهائي اللي هيتدفع.</p>
-
-  <section id="discount-calculator" class="card">
-    <form id="discForm" novalidate>
-      <label for="price">السعر الأصلي</label>
-      <input id="price" inputmode="decimal" placeholder="500">
-      <label for="percent">نسبة الخصم %</label>
-      <input id="percent" inputmode="decimal" placeholder="20">
-      <label for="shipping">سعر الشحن (سيبه فاضي لو مجاني)</label>
-      <input id="shipping" inputmode="decimal" placeholder="50">
-      <button class="btn" type="submit">احسب</button>
-    </form>
-    <p id="discMsg" class="msg" role="alert"></p>
-    <div id="discResult" class="result hidden">
-      <p>قيمة الخصم: <b id="saved"></b></p>
-      <p>السعر بعد الخصم: <b id="after"></b></p>
-      <p>السعر النهائي بالشحن: <b id="total"></b></p>
+  <div class="page-head">
+    <nav class="breadcrumb" aria-label="مسار الصفحة">
+      <a href="index.html">الرئيسية</a>
+      <span class="sep">/</span>
+      <span>الخصم</span>
+    </nav>
+    <h1>حاسبة الخصم والسعر النهائي بالشحن</h1>
+    <p class="lead">اكتب السعر ونسبة الخصم، ولو في شحن اكتبه، وهتشوف السعر النهائي اللي هيتدفع.</p>
+    <div class="page-badges">
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5 9.6 17 4.5 12"/></svg> مجاني بالكامل</span>
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5 9.6 17 4.5 12"/></svg> من غير تسجيل</span>
+      <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5 9.6 17 4.5 12"/></svg> بياناتك مش بتترفع</span>
     </div>
-  </section>
+  </div>
 
-  <section class="card">
-    <h2>أسئلة شائعة عن الخصم</h2>
-    <details><summary>الخصم بيتحسب قبل الشحن ولا بعده؟</summary><p>قبل. الخصم على سعر المنتج، وبعد كده بيتضاف الشحن على الناتج.</p></details>
-    <details><summary>أقدر أحسب خصم أكتر من منتج؟</summary><p>أيوه، اجمع سعر المنتجات وحطها في خانة السعر الأصلي، ونفس نسبة الخصم هتتطبق.</p></details>
-  </section>
+  <div class="tool-layout">
+    <div class="col-main">
+      <section id="discount-calculator" class="card">
+          <div id="discResult" class="result result-card hidden">
+            <p class="result-kicker">السعر النهائي اللي هيتدفع</p>
+            <p class="result-amount"><span id="total"></span></p>
+            <div class="breakdown">
+              <p><span>قيمة الخصم</span><b id="saved"></b></p>
+              <p><span>السعر بعد الخصم</span><b id="after"></b></p>
+            </div>
+          </div>
+          <p id="discMsg" class="msg" role="alert"></p>
+          <form id="discForm" novalidate>
+            <div class="fld">
+              <label for="price">السعر الأصلي</label>
+              <input id="price" inputmode="decimal" placeholder="500">
+            </div>
+            <div class="fld">
+              <label for="percent">نسبة الخصم %</label>
+              <input id="percent" inputmode="decimal" placeholder="20">
+            </div>
+            <div class="fld">
+              <label for="shipping">سعر الشحن (سيبه فاضي لو مجاني)</label>
+              <input id="shipping" inputmode="decimal" placeholder="50" data-optional>
+            </div>
+            <button class="btn block" type="submit">احسب</button>
+          </form>
+        </section>
 
-  <div class="ad">مساحة إعلانية</div>
-
-  <section class="card">
-    <h2>أدوات تانية</h2>
-    <div class="related">
-      <a href="profit-calculator.html">حاسبة الربح</a>
-      <a href="invoice-generator.html">مولد فاتورة</a>
-      <a href="caption-generator.html">مولد كابشن</a>
+      <section class="card">
+          <h2>أسئلة شائعة عن الخصم</h2>
+          <details><summary>الخصم بيتحسب قبل الشحن ولا بعده؟</summary><p>قبل. الخصم على سعر المنتج، وبعد كده بيتضاف الشحن على الناتج.</p></details>
+          <details><summary>أقدر أحسب خصم أكتر من منتج؟</summary><p>أيوه، اجمع سعر المنتجات وحطها في خانة السعر الأصلي، ونفس نسبة الخصم هتتطبق.</p></details>
+        </section>
     </div>
-  </section>
+    <aside class="col-side">
+      <section class="card">
+        <p class="side-title">أدوات تانية</p>
+        <div class="side-links">
+        <a href="profit-calculator.html">حاسبة الربح <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+        <a href="invoice-generator.html">مولد فاتورة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+        <a href="caption-generator.html">مولد كابشن <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+        </div>
+      </section>
+      <div class="ad">مساحة إعلانية</div>
+    </aside>
+  </div>
 </main>
 
 <footer>
-  <nav class="foot-nav" aria-label="روابط الموقع">
-    <a href="about.html">من نحن</a>
-    <a href="privacy.html">سياسة الخصوصية</a>
-    <a href="contact.html">اتصل بنا</a>
-  </nav>
-  <p>© <span id="year"></span> وصلة | Wasla</p>
+  <div class="wrap footer-in">
+    <a class="logo" href="index.html" aria-label="وصلة | الصفحة الرئيسية">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.4 13.6a3.7 3.7 0 0 0 5.2 0l2.5-2.5a3.7 3.7 0 0 0-5.2-5.2l-1.4 1.4"/><path d="M13.6 10.4a3.7 3.7 0 0 0-5.2 0l-2.5 2.5a3.7 3.7 0 0 0 5.2 5.2l1.4-1.4"/></svg></span>
+      <span class="logo-text"><span>وصلة</span><span class="logo-latin">Wasla</span></span>
+    </a>
+    <nav class="footer-links" aria-label="روابط الموقع">
+      <a href="about.html">من نحن</a>
+      <a href="privacy.html">سياسة الخصوصية</a>
+      <a href="contact.html">اتصل بنا</a>
+    </nav>
+    <div class="footer-copy">
+      <p>© <span id="year"></span> وصلة | Wasla</p>
+      <p>كل الأدوات مجانية ومن غير تسجيل.</p>
+    </div>
+  </div>
 </footer>
-
 <script src="js/discount-calculator.js"></script>
+<script src="js/ui.js"></script>
+<script>
+(function(){
+  var n=document.querySelector('nav.nav-bar');
+  if(!n)return;
+  function upd(){
+    var k=n.children;if(!k.length)return;
+    var nb=n.getBoundingClientRect();
+    var fb=k[0].getBoundingClientRect(),lb=k[k.length-1].getBoundingClientRect();
+    n.classList.toggle('fade-l',lb.left<nb.left-1);
+    n.classList.toggle('fade-r',fb.right>nb.right+1);
+  }
+  function center(){
+    var a=n.querySelector('a.active');
+    if(!a||n.scrollWidth<=n.clientWidth+4){upd();return;}
+    var nb0=n.getBoundingClientRect(),ab0=a.getBoundingClientRect();
+    if(ab0.left>=nb0.left-1&&ab0.right<=nb0.right+1){upd();return;}
+    n.style.scrollSnapType='none';
+    try{a.scrollIntoView({block:'nearest',inline:'center'});}catch(e){}
+    for(var i=0;i<2;i++){
+      var nb=n.getBoundingClientRect(),ab=a.getBoundingClientRect();
+      var d=(ab.left+ab.width/2)-(nb.left+nb.width/2);
+      if(Math.abs(d)<2)break;
+      n.scrollLeft+=d;
+    }
+    n.style.scrollSnapType='';
+    upd();
+  }
+  n.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd);
+  window.addEventListener('load',center);
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(center);}
+  center();setTimeout(center,350);setTimeout(upd,800);
+})();
+</script>
 </body>
 </html>

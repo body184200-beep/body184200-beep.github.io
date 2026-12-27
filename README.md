@@ -23,6 +23,7 @@ wasla/
 ├── privacy.html            سياسة الخصوصية
 ├── contact.html            اتصل بنا
 ├── style.css               كل الستايل + ألوان الوضع الليلي والنهاري
+├── fonts/                  خط Cairo (woff2 محلي، رخصة OFL) — مش بيتحمل من أي CDN
 ├── common.js               المشترك: الوضع الليلي، تحويل اللينكات القديمة، نسخ، QR، تحميل
 ├── js/                     كود كل أداة في ملف لوحده
 ├── favicon.svg / favicon.ico
