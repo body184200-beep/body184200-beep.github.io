@@ -301,4 +301,76 @@
       }).observe(captions, { childList: true });
     }
   }
+
+  /* ---------- 13) الرئيسية: اللينك في معاينة الشات بيتكتب مع الرقم ---------- */
+  var preview = $("homeWaPreview");
+  if (preview) {
+    on($("homeWaPhone"), "input", function (e) {
+      var digits = toEnglish(e.target.value).replace(/\D/g, "").replace(/^00/, "").replace(/^0/, "20");
+      preview.textContent = digits || "201012345678";
+    });
+  }
+
+  /* ---------- 14) الفاتورة: معاينة حية بنفس رسمة الصورة اللي هتتحمّل ---------- */
+  var invForm = $("invForm");
+  if (invForm && typeof drawInvoice === "function") {
+    var card = document.createElement("section");
+    card.className = "card inv-preview";
+    card.innerHTML = "<h2>معاينة الفاتورة</h2>";
+    $("invoice-generator").after(card);
+    var timer = 0, shown = null;
+    var render = function () {
+      var items = readItems().filter(function (it) { return it.name && it.qty > 0 && it.price >= 0; });
+      var sub = round2(items.reduce(function (s, it) { return s + it.qty * it.price; }, 0));
+      var ship = shipping();
+      var canvas = drawInvoice({
+        store: $("invStore").value.trim() || "اسم متجرك",
+        number: $("invNumber").value.trim() || "1",
+        date: $("invDate").value.split("-").reverse().join("/"),
+        customer: $("invCustomer").value.trim(),
+        items: items, subtotal: sub, shipping: ship, total: round2(sub + ship)
+      });
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", "معاينة الفاتورة، الإجمالي " + money(round2(sub + ship)));
+      if (shown) shown.replaceWith(canvas); else card.appendChild(canvas);
+      shown = canvas;
+    };
+    var later = function () { clearTimeout(timer); timer = setTimeout(render, 150); };
+    on(invForm, "input", later);
+    on(invForm, "change", later);
+    on(invForm, "click", function (e) { if (e.target.closest("button")) later(); });
+    render();
+    if (document.fonts) document.fonts.ready.then(render);
+  }
+
+  /* ---------- 15) الموبايل: كل الأدوات في شاشة واحدة بدل سحب القائمة ---------- */
+  var headerIn = document.querySelector(".header-in"), theme = $("themeToggle");
+  if (headerIn && theme && window.HTMLDialogElement) {
+    var opener = document.createElement("button");
+    opener.type = "button";
+    opener.className = "theme menu-btn";
+    opener.setAttribute("aria-label", "كل الأدوات");
+    opener.setAttribute("aria-haspopup", "dialog");
+    opener.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>';
+    var dialog = document.createElement("dialog");
+    dialog.className = "menu";
+    dialog.setAttribute("aria-label", "كل الأدوات");
+    dialog.innerHTML = '<div class="menu-head"><h2>كل الأدوات</h2><button type="button" class="theme" aria-label="اقفل">✕</button></div><div class="menu-grid"></div>';
+    var here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    [].forEach.call(document.querySelectorAll("header nav a"), function (a) {
+      var link = document.createElement("a");
+      link.href = a.getAttribute("href");
+      link.textContent = a.textContent;
+      if (link.getAttribute("href") === here) link.setAttribute("aria-current", "page");
+      dialog.querySelector(".menu-grid").appendChild(link);
+    });
+    var tools = document.createElement("div");
+    tools.className = "header-tools";
+    theme.before(tools);
+    tools.append(opener, theme);
+    document.body.appendChild(dialog);
+    on(opener, "click", function () { dialog.showModal(); });
+    on(dialog.querySelector("button"), "click", function () { dialog.close(); });
+    on(dialog, "click", function (e) { if (e.target === dialog) dialog.close(); });
+  }
 })();
