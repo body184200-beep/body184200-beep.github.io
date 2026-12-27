@@ -68,7 +68,7 @@ const INK = "#111111";
 const MUTED = "#56625b";
 const LINE = "#dde5e0";
 const GREEN = "#25D366";
-const FONT = 'system-ui, "Segoe UI", Tahoma, Arial, sans-serif';
+const FONT = 'Cairo, system-ui, "Segoe UI", Tahoma, Arial, sans-serif';
 
 // يقسم النص على سطور حسب العرض المتاح
 function wrapLines(ctx, text, maxWidth, maxLines) {
