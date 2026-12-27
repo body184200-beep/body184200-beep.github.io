@@ -11,6 +11,11 @@
 <meta property="og:description" content="أدوات مجانية للبيع على واتساب وانستجرام من غير تسجيل.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
+<meta property="og:image" content="https://body184200-beep.github.io/og/index.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://body184200-beep.github.io/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://body184200-beep.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -18,7 +23,7 @@
 <link rel="stylesheet" href="style.css">
 <script src="common.js"></script>
 </head>
-<body>
+<body class="home">
 
 <a class="skip" href="#main">روح للمحتوى</a>
 
@@ -42,140 +47,85 @@
     <a href="discount-calculator.html">الخصم</a>
     <a href="caption-generator.html">الكابشن</a>
     <a href="profit-calculator.html">حاسبة الربح</a>
+    <a href="price-calculator.html">أبيع بكام؟</a>
     <a href="invoice-generator.html">الفاتورة</a>
     <a href="whatsapp-messages.html">رسائل واتساب</a>
   </nav>
 </header>
 
 <main class="wrap" id="main">
-  <section class="hero">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow"><span class="dot"></span>أدوات البائع على واتساب وانستجرام</span>
-        <h1>أدوات مجانية للبيع على واتساب وانستجرام</h1>
-        <p class="lead">من غير تسجيل، وبياناتك وصورك مش بتترفع على أي سيرفر.</p>
-        <form class="hero-wa" id="homeWaForm" novalidate>
-          <label for="homeWaPhone">رقم الواتساب بتاعك</label>
-          <div class="hero-wa-row">
-            <input id="homeWaPhone" type="tel" inputmode="tel" dir="ltr" placeholder="01012345678" aria-describedby="homeWaHint">
-            <button class="btn" type="submit">اعمل لينك واتساب</button>
-          </div>
-          <p class="hint" id="homeWaHint">اكتب رقمك وهنعملك لينك برسالة جاهزة على طول.</p>
-        </form>
-        <div class="hero-actions">
-          <a class="btn line" href="#tools">شوف كل الأدوات</a>
+  <section class="shop">
+    <div class="shop-copy">
+      <h1>أدوات مجانية للبيع على واتساب وانستجرام</h1>
+      <p class="lead">من غير تسجيل، وبياناتك وصورك مش بتترفع على أي سيرفر.</p>
+      <form class="shop-form" id="homeWaForm" novalidate>
+        <label for="homeWaPhone">رقم الواتساب بتاعك</label>
+        <div class="shop-row">
+          <input id="homeWaPhone" type="tel" inputmode="tel" dir="ltr" placeholder="01012345678" aria-describedby="homeWaHint">
+          <button class="btn" type="submit">اعمل لينك واتساب</button>
         </div>
-        <div class="hero-trust">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5 9.6 17 4.5 12"/></svg> من غير تسجيل</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5 9.6 17 4.5 12"/></svg> بياناتك على جهازك</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5 9.6 17 4.5 12"/></svg> شغال على الموبايل والكمبيوتر</span>
-        </div>
-      </div>
-      <div class="hero-quick">
-        <p class="side-title">ابدأ من هنا</p>
-        <div class="side-links">
-          <a href="whatsapp-link.html">لينك واتساب برسالة جاهزة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
-          <a href="qr-code.html">QR كود بيتحمّل PNG <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
-          <a href="invoice-generator.html">فاتورة جاهزة تبعتها للعميل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
-        </div>
-      </div>
+        <p class="hint" id="homeWaHint">اكتب رقمك وهنعملك لينك برسالة جاهزة على طول.</p>
+      </form>
+      <a class="shop-more" href="#tools">شوف كل الأدوات</a>
     </div>
+    <figure class="chat">
+      <figcaption>كده العميل هيشوف اللينك بتاعك</figcaption>
+      <div class="chat-screen" aria-hidden="true">
+        <p class="chat-top"><span></span>متجرك</p>
+        <p class="bubble in">ممكن أعرف السعر؟</p>
+        <p class="bubble out">أكيد، كلمني هنا على طول 👇<span class="chat-link" dir="ltr">wa.me/<b id="homeWaPreview">201012345678</b></span></p>
+        <p class="bubble in">تمام، بعتلك 👍</p>
+      </div>
+    </figure>
   </section>
 
   <section class="section" id="tools">
     <div class="section-head">
-      <h2>اختار الأداة اللي محتاجها</h2>
-      <p>9 أدوات بتشتغل جوه المتصفح، من غير حساب ومن غير رفع ملفات.</p>
+      <h2>كل أداة في وقتها</h2>
+      <p>10 أدوات بتشتغل جوه المتصفح، من غير حساب ومن غير رفع ملفات.</p>
     </div>
-    <h3 class="grp-title"><span class="dot"></span>للبيع والحسابات</h3>
-    <div class="tools-grid">
-    <a class="tool-card" href="size-calculator.html">
-      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6.5 8v3M10.5 8v3M14.5 8v3M18.5 8v3"/></svg></span>
-      <span class="body">
-        <span class="t">حاسبة المقاسات</span>
-        <span class="d">مقاس الهدوم حسب الطول والوزن</span>
-      </span>
-      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
-    </a>
-    <a class="tool-card" href="image-compressor.html">
-      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18.5l5-5 4 4 3-3 4 4"/></svg></span>
-      <span class="body">
-        <span class="t">ضغط الصور</span>
-        <span class="d">صغّر حجم الصور من غير رفع</span>
-      </span>
-      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
-    </a>
-    <a class="tool-card" href="discount-calculator.html">
-      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.2 12 3.7h6.3a2 2 0 0 1 2 2v6.3l-8.5 8.5z"/><circle cx="16.6" cy="7.4" r="1.3"/></svg></span>
-      <span class="body">
-        <span class="t">حاسبة الخصم</span>
-        <span class="d">السعر بعد الخصم وبعد الشحن</span>
-      </span>
-      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
-    </a>
-    <a class="tool-card" href="profit-calculator.html">
-      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 16.5V7.5M8.6 11.2 12 7.6l3.4 3.6"/></svg></span>
-      <span class="body">
-        <span class="t">حاسبة الربح</span>
-        <span class="d">صافي ربحك بعد التكلفة والشحن والعمولة</span>
-      </span>
-      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
-    </a>
-    <a class="tool-card" href="invoice-generator.html">
-      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h8l4 4v14h-12z"/><path d="M14.5 3v4h4"/><path d="M9.5 12h6M9.5 15.5h4"/></svg></span>
-      <span class="body">
-        <span class="t">مولد الفاتورة</span>
-        <span class="d">فاتورة بسيطة تتحمل صورة PNG</span>
-      </span>
-      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
-    </a>
-    </div>
-    <h3 class="grp-title"><span class="dot"></span>للتواصل والمحتوى</h3>
-    <div class="tools-grid">
-    <a class="tool-card" href="whatsapp-link.html">
-      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5a3.6 3.6 0 0 0 5.1 0l2.4-2.4a3.6 3.6 0 0 0-5.1-5.1l-1.4 1.4"/><path d="M13.5 10.5a3.6 3.6 0 0 0-5.1 0l-2.4 2.4a3.6 3.6 0 0 0 5.1 5.1l1.4-1.4"/></svg></span>
-      <span class="body">
-        <span class="t">لينك واتساب</span>
-        <span class="d">لينك برسالة جاهزة و QR كود</span>
-      </span>
-      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
-    </a>
-    <a class="tool-card" href="qr-code.html">
-      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM20.5 14v3M14 20.5h3M20.5 20.5h.01"/></svg></span>
-      <span class="body">
-        <span class="t">QR كود</span>
-        <span class="d">QR لأي لينك أو نص، وتحملة PNG</span>
-      </span>
-      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
-    </a>
-    <a class="tool-card" href="caption-generator.html">
-      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.2-1L19 8.2a2.4 2.4 0 0 0-3.4-3.4L4.9 15.6z"/><path d="M14.6 6.6l3.4 3.4"/></svg></span>
-      <span class="body">
-        <span class="t">مولد الكابشن</span>
-        <span class="d">كابشن جاهز للبيع على انستجرام</span>
-      </span>
-      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
-    </a>
-    <a class="tool-card" href="whatsapp-messages.html">
-      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8.5 9h7M8.5 12h4.5"/></svg></span>
-      <span class="body">
-        <span class="t">رسائل واتساب جاهزة</span>
-        <span class="d">تأكيد أوردر وشحن ومتابعة بزرار نسخ</span>
-      </span>
-      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
-    </a>
-    </div>
+<ol class="flow">
+        <li class="stage">
+          <h3>وانت بتسعّر</h3>
+          <ul>
+          <li><a href="price-calculator.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 16.5V7.5M8.6 11.2 12 7.6l3.4 3.6"/></svg></span><span class="txt"><span class="t">أبيع بكام؟</span><span class="d">سعر البيع اللي يحقق ربحك</span></span></a></li>
+          <li><a href="profit-calculator.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 16.5V7.5M8.6 11.2 12 7.6l3.4 3.6"/></svg></span><span class="txt"><span class="t">حاسبة الربح</span><span class="d">صافي ربحك بعد التكلفة والشحن والعمولة</span></span></a></li>
+          <li><a href="discount-calculator.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.2 12 3.7h6.3a2 2 0 0 1 2 2v6.3l-8.5 8.5z"/><circle cx="16.6" cy="7.4" r="1.3"/></svg></span><span class="txt"><span class="t">حاسبة الخصم</span><span class="d">السعر بعد الخصم وبعد الشحن</span></span></a></li>
+          </ul>
+        </li>
+        <li class="stage">
+          <h3>وانت بتعرض المنتج</h3>
+          <ul>
+          <li><a href="image-compressor.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18.5l5-5 4 4 3-3 4 4"/></svg></span><span class="txt"><span class="t">ضغط الصور</span><span class="d">صغّر حجم الصور من غير رفع</span></span></a></li>
+          <li><a href="caption-generator.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.2-1L19 8.2a2.4 2.4 0 0 0-3.4-3.4L4.9 15.6z"/><path d="M14.6 6.6l3.4 3.4"/></svg></span><span class="txt"><span class="t">مولد الكابشن</span><span class="d">كابشن جاهز للبيع على انستجرام</span></span></a></li>
+          </ul>
+        </li>
+        <li class="stage">
+          <h3>لما العميل يكلمك</h3>
+          <ul>
+          <li><a href="whatsapp-link.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5a3.6 3.6 0 0 0 5.1 0l2.4-2.4a3.6 3.6 0 0 0-5.1-5.1l-1.4 1.4"/><path d="M13.5 10.5a3.6 3.6 0 0 0-5.1 0l-2.4 2.4a3.6 3.6 0 0 0 5.1 5.1l1.4-1.4"/></svg></span><span class="txt"><span class="t">لينك واتساب</span><span class="d">لينك برسالة جاهزة و QR كود</span></span></a></li>
+          <li><a href="qr-code.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM20.5 14v3M14 20.5h3M20.5 20.5h.01"/></svg></span><span class="txt"><span class="t">QR كود</span><span class="d">QR لأي لينك أو نص، وتحملة PNG</span></span></a></li>
+          <li><a href="size-calculator.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6.5 8v3M10.5 8v3M14.5 8v3M18.5 8v3"/></svg></span><span class="txt"><span class="t">حاسبة المقاسات</span><span class="d">مقاس الهدوم حسب الطول والوزن</span></span></a></li>
+          </ul>
+        </li>
+        <li class="stage">
+          <h3>بعد ما يطلب</h3>
+          <ul>
+          <li><a href="whatsapp-messages.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8.5 9h7M8.5 12h4.5"/></svg></span><span class="txt"><span class="t">رسائل واتساب جاهزة</span><span class="d">تأكيد أوردر وشحن ومتابعة بزرار نسخ</span></span></a></li>
+          <li><a href="invoice-generator.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h8l4 4v14h-12z"/><path d="M14.5 3v4h4"/><path d="M9.5 12h6M9.5 15.5h4"/></svg></span><span class="txt"><span class="t">مولد الفاتورة</span><span class="d">فاتورة بسيطة تتحمل صورة PNG</span></span></a></li>
+          </ul>
+        </li>
+      </ol>
   </section>
 
   <div class="ad">مساحة إعلانية</div>
 
+  <div class="about-grid">
   <section class="card why-card">
       <h2>ليه تستخدم وصلة؟</h2>
       <p>كل الأدوات بتشتغل جوه المتصفح، يعني مفيش رفع صور ولا تسجيل حساب ولا اشتراك. تفتح الصفحة، تخلص شغلك، وتقفلها.</p>
       <p>مخصوصة للبائعين الصغيرين على واتساب وانستجرام: لينك جاهز للعميل، QR كود للمحل، فاتورة تبعتاها، ورسايل جاهزة توفر عليك وقت الرد.</p>
     </section>
-
-  <div class="ad">مساحة إعلانية</div>
 
   <section class="card faq-card">
       <h2>أسئلة شائعة</h2>
@@ -186,6 +136,9 @@
       <details><summary>ليه الـ QR مش بيتقري؟</summary><p>استخدم لون غامق، وسيب الهامش الأبيض حواليه، ومتطبعوش صغير أوي، وقلل طول النص، وجربه قبل الطباعة.</p></details>
       <details><summary>الأدوات محتاجة نت؟</summary><p>بس أول مرة تفتح الصفحة، عشان الستايل والـ QR كود. بعد كده أغلب الحسابات شغالة من غير نت.</p></details>
     </section>
+  </div>
+
+  <div class="ad">مساحة إعلانية</div>
 </main>
 
 <footer>

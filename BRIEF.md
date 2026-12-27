@@ -138,3 +138,6 @@ Known-good numbers to compare against: discount 500 with 20% and 50 shipping →
 - `js/ui.js` sections 10-12: scroll to off-screen errors; block invoice download when a priced item has no name; "share" button for messages and captions (only where `navigator.share` exists).
 - `js/invoice-generator.js`: the PNG now uses Cairo (font string only, no logic change).
 - All pages: the font preload is skipped on `file://` to keep the console clean.
+- Later the same day: new home page (scoped under `body.home`), single-row header from 1100px, green tool-page header, live invoice preview (ui.js section 14 reuses `drawInvoice`).
+- qrcodejs tag moved to end of body (no longer blocks first paint). ui.js section 15: "all tools" bottom sheet below 1100px.
+- Added `price-calculator.html` + `js/price-calculator.js` (nav, home, sitemap, README, about updated). Share images live in `og/<page>.jpg`; absolute URLs use the github.io address, update them with the domain.
